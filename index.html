@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Para Josué — De Jerry</title>
+<style>
+  body {
+    margin:0;
+    font-family:'Inter',system-ui;
+    background:linear-gradient(180deg,#f7efe6 0%,#efe3d1 100%);
+    color:#2b2b2b;
+  }
+  .wrap {
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+  }
+  .card {
+    width:900px;
+    max-width:95%;
+    background:#fff6eb;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+    padding:28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .title {
+    font-size:22px;
+    font-weight:600;
+    color:#3b2f2f;
+    margin-bottom:10px;
+    text-align:center;
+  }
+  .header {
+    font-size:26px;
+    margin-top:10px;
+    margin-bottom:12px;
+    font-weight:600;
+    color:#3b2f2f;
+    text-align:center;
+  }
+  .sub {
+    color:#5b4b4b;
+    margin-bottom:18px;
+    text-align:center;
+  }
+  .gallery {
+    position:relative;
+    height:500px;
+    overflow:hidden;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(15,10,10,0.08);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#e9dfd2;
+  }
+  .photo {
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    opacity:0;
+    transition:opacity 1.8s ease-in-out;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .photo.active {opacity:1;}
+  .photo img {
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    filter:sepia(0.45) contrast(0.95) saturate(0.9);
+  }
+  .footer {
+    text-align:center;
+    margin-top:20px;
+    color:#604b3b;
+  }
+  .btn-music {
+    display:inline-block;
+    background:#d8c3a5;
+    color:#2b2b2b;
+    padding:10px 20px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    margin-top:15px;
+    transition:background 0.3s ease;
+  }
+  .btn-music:hover {
+    background:#e6d1b3;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+
+      <div class="title">Para: <strong>Josué</strong></div>
+      <div class="header" id="typewriter"></div>
+      <div class="sub" id="subText"></div>
+
+      <div class="gallery" id="gallery"></div>
+
+      <div style="text-align:center;">
+        <button class="btn-music" id="playMusic">▶ Escuchar canción 🎶</button>
+        <audio id="song" preload="auto">
+          <source src="Roberto_Carlos_Amigo.mp3.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+
+      <div class="footer">
+        <p>De tu hermano del alma, <strong>Jerry 💫</strong></p>
+        <p style="font-size:12px;color:#8a6f5a;margin-top:6px">Un recuerdo para siempre.</p>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  // Texto animado
+  const message = "Gracias por ser el mejor amigo del alma y estar para mí en las buenas y en las malas";
+  const typeEl = document.getElementById('typewriter');
+  const subEl = document.getElementById('subText');
+  let i=0;
+  function type() {
+    if(i < message.length) {
+      typeEl.innerHTML += message.charAt(i);
+      i++;
+      setTimeout(type, 45);
+    } else {
+      setTimeout(()=>{ subEl.innerHTML = "Aquí están algunos de nuestros momentos ✨"; }, 400);
+    }
+  }
+  type();
+
+  // Fotos
+  const photos = ["photo_1.jpeg","photo_2.jpeg","photo_3.jpeg","photo_4.jpeg"];
+  const gallery = document.getElementById('gallery');
+  photos.forEach((p, idx) => {
+    const div = document.createElement('div');
+    div.className = 'photo' + (idx===0?' active':''); 
+    const img = document.createElement('img');
+    img.src = 'images/' + p;
+    div.appendChild(img);
+    gallery.appendChild(div);
+  });
+
+  // Transición entre fotos
+  let current = 0;
+  setInterval(() => {
+    const phs = document.querySelectorAll('.photo');
+    phs[current].classList.remove('active');
+    current = (current + 1) % phs.length;
+    phs[current].classList.add('active');
+  }, 4000);
+
+  // Música (corregido)
+  const playBtn = document.getElementById('playMusic');
+  const song = document.getElementById('song');
+
+  playBtn.addEventListener('click', () => {
+    // Si está pausado, reproducir
+    if (song.paused) {
+      song.play().then(() => {
+        playBtn.textContent = "🎶 Reproduciendo...";
+        playBtn.disabled = true;
+        // Cuando termine la canción
+        song.addEventListener('ended', () => {
+          playBtn.textContent = "▶ Escuchar canción 🎶";
+          playBtn.disabled = false;
+        });
+      }).catch(err => {
+        console.log("El navegador bloqueó la reproducción:", err);
+      });
+    }
+  });
+</script>
+</body>
+</html>
+
